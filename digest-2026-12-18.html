@@ -1,0 +1,698 @@
+<title>Social Digest</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Libre+Franklin:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@400;500;600&display=swap">
+
+<style>
+  :root {
+    /* cool blue-grey paper, slate ink, single signal-amber accent */
+    --bg: #E9ECF1;
+    --surface: #FBFCFE;
+    --ink: #191C23;
+    --ink-soft: #474E5B;
+    --ink-faint: #79818F;
+    --line: #D2D7E0;
+    --line-strong: #191C23;
+    --accent: #C98A00;
+    --accent-ink: #8A5A00;
+    --accent-wash: #FBF2DC;
+    --accent-wash-edge: #E9B84A;
+    --good: #2E7D57;
+    --shadow: 0 1px 2px rgba(24,28,35,.05), 0 12px 32px -18px rgba(24,28,35,.28);
+  }
+  :root:not([data-theme="light"]) {
+    @media (prefers-color-scheme: dark) {
+      --bg: #101319;
+      --surface: #191D25;
+      --ink: #E9EBF0;
+      --ink-soft: #A9B1BE;
+      --ink-faint: #6E7684;
+      --line: #2A2F39;
+      --line-strong: #E9EBF0;
+      --accent: #F0B429;
+      --accent-ink: #F5C556;
+      --accent-wash: rgba(240,180,41,.08);
+      --accent-wash-edge: rgba(240,180,41,.55);
+      --good: #58C08C;
+      --shadow: 0 1px 2px rgba(0,0,0,.4), 0 18px 44px -20px rgba(0,0,0,.7);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #101319;
+    --surface: #191D25;
+    --ink: #E9EBF0;
+    --ink-soft: #A9B1BE;
+    --ink-faint: #6E7684;
+    --line: #2A2F39;
+    --line-strong: #E9EBF0;
+    --accent: #F0B429;
+    --accent-ink: #F5C556;
+    --accent-wash: rgba(240,180,41,.08);
+    --accent-wash-edge: rgba(240,180,41,.55);
+    --good: #58C08C;
+    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 18px 44px -20px rgba(0,0,0,.7);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Noto Serif SC", "Libre Franklin", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+    font-size: 17px;
+    line-height: 1.78;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 20px 88px; }
+
+  /* ---------- nameplate ---------- */
+  .plate { padding-top: 34px; }
+  .plate-top {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+  .signal { display: inline-flex; align-items: center; gap: 7px; }
+  .dot {
+    width: 7px; height: 7px; border-radius: 50%; background: var(--accent);
+    animation: pulse 3.4s ease-out infinite;
+  }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent); }
+    70%,100% { box-shadow: 0 0 0 7px transparent; }
+  }
+
+  .toggle {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 11px; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--ink-soft); background: transparent;
+    border: 1px solid var(--line); border-radius: 999px;
+    padding: 5px 12px; cursor: pointer; transition: border-color .18s, color .18s;
+  }
+  .toggle:hover { color: var(--ink); border-color: var(--line-strong); }
+  .toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .masthead {
+    border-top: 3px solid var(--line-strong);
+    border-bottom: 1px solid var(--line-strong);
+    margin-top: 12px; padding: 18px 0 16px;
+  }
+  h1.title {
+    font-family: "Newsreader", Georgia, serif; font-weight: 600;
+    font-size: clamp(2.9rem, 11vw, 4.4rem); line-height: .96;
+    letter-spacing: -.02em; margin: 0; text-wrap: balance;
+  }
+  .title em { font-style: italic; font-weight: 500; color: var(--accent-ink); }
+  .tagline {
+    font-family: "Noto Serif SC", "Newsreader", serif; font-size: 1.06rem;
+    color: var(--ink-soft); margin: 12px 0 0; letter-spacing: .01em;
+  }
+
+  .dateline {
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase;
+    color: var(--ink-faint); padding: 11px 0 0;
+  }
+  .dateline b { color: var(--ink-soft); font-weight: 600; }
+  .dateline .num { font-variant-numeric: tabular-nums; color: var(--accent-ink); font-weight: 600; }
+
+  /* ---------- today's signal (thesis lead) ---------- */
+  .lead {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 3px; box-shadow: var(--shadow);
+    padding: 24px 24px 22px; margin: 28px 0 8px;
+  }
+  .kicker {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 11px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--accent-ink); display: flex; align-items: center; gap: 9px; margin: 0 0 12px;
+  }
+  .kicker::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--accent-wash-edge), transparent); }
+  .lead h2 {
+    font-family: "Noto Serif SC", "Newsreader", serif; font-weight: 500;
+    font-size: 1.42rem; line-height: 1.5; letter-spacing: 0; margin: 0; text-wrap: pretty;
+  }
+  .lead h2 .mark {
+    background: linear-gradient(180deg, transparent 62%, color-mix(in srgb, var(--accent) 42%, transparent) 62%);
+    padding: 0 1px;
+  }
+
+  /* ---------- section rule ---------- */
+  .sec-head { display: flex; align-items: center; gap: 12px; margin: 46px 0 6px; }
+  .sec-head .lbl {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 12px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--ink); white-space: nowrap;
+  }
+  .sec-head .lbl .zh-lbl { font-family: "Noto Serif SC", serif; letter-spacing: .08em; margin-right: 6px; }
+  .sec-head .rule { flex: 1; height: 2px; background: var(--line-strong); }
+  .sec-head .count { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 12px; color: var(--ink-faint); font-variant-numeric: tabular-nums; }
+
+  /* ---------- entry ---------- */
+  .entry { padding: 26px 0 4px; border-bottom: 1px solid var(--line); }
+  .entry:last-of-type { border-bottom: 0; }
+
+  .byline { margin-bottom: 12px; }
+  .tag {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 10.5px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--ink-faint); margin-bottom: 4px;
+  }
+  .tag .ch { color: var(--accent-ink); }
+  .name {
+    font-family: "Newsreader", Georgia, serif; font-weight: 600;
+    font-size: 1.34rem; line-height: 1.15; letter-spacing: -.01em; margin: 0; text-wrap: balance;
+  }
+  .name span { color: var(--ink-soft); font-weight: 400; font-style: italic; font-size: .96rem; }
+
+  /* zh body is PRIMARY */
+  .zh { margin: 0; }
+  .zh + .zh { margin-top: 12px; }
+
+  /* english-original channel — key quotes only */
+  .en-quote {
+    margin: 15px 0 4px; padding: 12px 16px;
+    background: var(--accent-wash); border-left: 2px solid var(--accent-wash-edge);
+    border-radius: 0 3px 3px 0;
+    font-family: "Newsreader", Georgia, serif; font-style: italic;
+    color: var(--ink-soft); font-size: 1.02rem; line-height: 1.6;
+  }
+  .en-quote p { margin: 0; }
+  .en-quote p + p { margin-top: 8px; }
+  .en-quote .q-lbl {
+    display: block; font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-style: normal; font-size: 9.5px; font-weight: 600; letter-spacing: .18em;
+    text-transform: uppercase; color: var(--accent-ink); margin-bottom: 6px;
+  }
+
+  .receipts { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 2px; }
+  .receipts a {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 11.5px; letter-spacing: .02em; color: var(--accent-ink);
+    text-decoration: none; padding: 3px 9px;
+    border: 1px solid var(--line); border-radius: 999px; background: var(--surface);
+    transition: border-color .16s, background .16s, transform .16s;
+  }
+  .receipts a::before { content: "↗"; opacity: .7; }
+  .receipts a:hover { border-color: var(--accent-wash-edge); background: var(--accent-wash); transform: translateY(-1px); }
+  .receipts a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* podcast-specific */
+  .takeaway { display: flex; gap: 10px; margin: 4px 0 16px; font-size: 1.02rem; }
+  .takeaway .k {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 10.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--accent-ink); white-space: nowrap; padding-top: 6px;
+  }
+  .takeaway .v { margin: 0; font-weight: 600; }
+
+  blockquote {
+    margin: 18px 0; padding: 4px 0 4px 20px; border-left: 3px solid var(--accent);
+    font-family: "Newsreader", Georgia, serif; font-style: italic;
+    font-size: 1.24rem; line-height: 1.42; color: var(--ink); text-wrap: pretty;
+  }
+  blockquote .src {
+    display: block; margin-top: 8px; font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-style: normal; font-size: 11px; letter-spacing: .04em; color: var(--ink-faint);
+  }
+
+  footer {
+    margin-top: 54px; padding-top: 20px; border-top: 3px solid var(--line-strong);
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 11px; letter-spacing: .05em; color: var(--ink-faint); line-height: 1.9;
+  }
+  footer a { color: var(--accent-ink); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+
+  code { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: .88em; background: var(--accent-wash); padding: 1px 5px; border-radius: 3px; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal { opacity: 0; transform: translateY(10px); animation: rise .7s cubic-bezier(.2,.7,.2,1) forwards; }
+    @keyframes rise { to { opacity: 1; transform: none; } }
+  }
+</style>
+<!-- FB_RAIL_CSS -->
+
+<style>
+  /* left sidebar rail (index only) */
+  .rail {
+    position: fixed;
+    top: 34px;
+    left: max(20px, calc((100vw - 720px) / 2 - 232px));
+    width: 200px;
+    max-height: calc(100vh - 68px);
+    overflow-y: auto;
+    z-index: 10;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+  }
+  .rail-inner {
+    border-left: 2px solid var(--line-strong);
+    padding: 6px 0 6px 14px;
+  }
+  .rail-head {
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: 8px; margin-bottom: 10px;
+  }
+  .rail-lbl {
+    font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--ink);
+  }
+  .rail-lbl .rail-zh {
+    font-family: "Noto Serif SC", serif; letter-spacing: .08em; margin-right: 6px;
+  }
+  .rail-count {
+    font-size: 10.5px; color: var(--ink-faint); font-variant-numeric: tabular-nums;
+    letter-spacing: .06em;
+  }
+  .rail .a-list { list-style: none; padding: 0; margin: 0; }
+  .rail .a-list li { margin: 0; }
+  .rail .a-list a {
+    display: flex; flex-direction: column; gap: 2px;
+    padding: 8px 0; text-decoration: none;
+    border-bottom: 1px solid var(--line);
+    transition: color .16s, border-color .16s, padding-left .16s;
+  }
+  .rail .a-list a:hover {
+    color: var(--accent-ink); border-color: var(--accent-wash-edge);
+    padding-left: 4px;
+  }
+  .rail .a-list .a-date {
+    font-size: 11.5px; letter-spacing: .06em; color: var(--ink);
+    font-variant-numeric: tabular-nums; font-weight: 600;
+  }
+  .rail .a-list .a-zh {
+    font-family: "Noto Serif SC", serif; font-size: 12px; color: var(--ink-faint);
+    letter-spacing: 0;
+  }
+  .rail .a-list .a-current > a {
+    color: var(--accent-ink); border-color: var(--accent-wash-edge);
+    padding-left: 4px;
+  }
+  .rail .a-list .a-current .a-date { color: var(--accent-ink); }
+  .rail .a-list a:hover .a-date,
+  .rail .a-list a:hover .a-zh { color: var(--accent-ink); }
+
+  /* rail scrollbar: subtle */
+  .rail::-webkit-scrollbar { width: 6px; }
+  .rail::-webkit-scrollbar-thumb { background: var(--line); border-radius: 3px; }
+  .rail::-webkit-scrollbar-thumb:hover { background: var(--line-strong); }
+
+  /* narrow viewport: rail becomes a top strip that scrolls horizontally */
+  @media (max-width: 1179px) {
+    .rail {
+      position: sticky; top: 0; left: 0; width: 100%; max-height: none;
+      background: var(--bg);
+      padding: 10px 20px 8px;
+      border-bottom: 1px solid var(--line);
+      overflow-x: auto; overflow-y: hidden;
+    }
+    .rail-inner {
+      border-left: 0; padding: 0;
+      display: flex; align-items: center; gap: 14px;
+    }
+    .rail-head {
+      margin: 0; flex-shrink: 0; flex-direction: column;
+      align-items: flex-start; gap: 1px;
+    }
+    .rail .a-list {
+      display: flex; gap: 4px; flex-wrap: nowrap;
+    }
+    .rail .a-list li { flex-shrink: 0; }
+    .rail .a-list a {
+      flex-direction: row; align-items: baseline; gap: 6px;
+      padding: 6px 10px; border-bottom: 0;
+      border: 1px solid var(--line); border-radius: 999px;
+      background: var(--surface); white-space: nowrap;
+    }
+    .rail .a-list a:hover { padding-left: 10px; }
+    .rail .a-list .a-current > a {
+      padding-left: 10px; background: var(--accent-wash);
+      border-color: var(--accent-wash-edge);
+    }
+    .rail .a-list .a-zh { font-size: 11px; }
+  }
+</style>
+
+<!-- FB_EXTRA --><style>
+  .masthead { margin-top: 8px; }
+  .dateline { font-size: 15px; letter-spacing: .02em; text-transform: none; gap: 8px 22px; }
+  .dateline b { font-size: 17px; color: var(--ink); }
+  .dateline .num { font-size: 17px; }
+  .lead .kicker { font-size: 13px; letter-spacing: .14em; }
+  .lead .lead-p { font-size: 17px; line-height: 1.75; margin: 0; color: var(--ink); text-wrap: pretty; }
+  .lead .lead-p .mark { background: linear-gradient(transparent 62%, var(--accent-wash) 62%); color: var(--accent-ink); font-weight: 600; }
+  .sec-head .lbl .zh-lbl { font-size: 1.7rem; font-weight: 700; letter-spacing: .04em; color: var(--ink); text-transform: none; margin: 0; }
+  .sec-sum { background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 3px; padding: 14px 18px; margin: 14px 0 6px; font-size: 17px; }
+  .sec-sum p { margin: 0 0 6px; }
+  .sec-sum ol { margin: 4px 0 0; padding-left: 22px; }
+  .sec-sum .k { font-family: "Noto Serif SC", serif; font-size: 17px; font-weight: 700; color: var(--accent-ink); margin-right: 4px; }
+  .name .src { font-family: "IBM Plex Mono", "Noto Serif SC", monospace; font-style: normal; font-weight: 500; font-size: 12px; letter-spacing: .04em; color: var(--ink-faint); margin-left: 8px; white-space: nowrap; }
+  .time { font-family: "IBM Plex Mono", monospace; font-size: 11px; color: var(--ink-faint); margin: 4px 0 0; }
+  .receipts { justify-content: flex-end; }
+  .lst { list-style: none; padding: 0; margin: 6px 0 0; }
+  .lst li { padding: 9px 0; border-top: 1px dashed var(--line); }
+  .lst li:first-child { border-top: 0; }
+  .lst .t { color: var(--ink); text-decoration: none; font-weight: 500; }
+  .lst .t:hover { color: var(--accent-ink); }
+  .lst .m { display: block; font-family: "IBM Plex Mono", monospace; font-size: 11px; color: var(--ink-faint); }
+  .grp { font-family: "Noto Serif SC", serif; font-size: 1.2rem; font-weight: 600; color: var(--accent-ink); letter-spacing: .04em; margin: 30px 0 0; padding-bottom: 4px; border-bottom: 1px solid var(--accent-wash-edge); }
+  .note { font-family: "IBM Plex Mono", "Noto Serif SC", monospace; font-size: 12px; color: var(--ink-faint); margin: 14px 0 0; line-height: 1.7; }
+  .sec-head, .grp, .entry { scroll-margin-top: 24px; }
+  .toc { position: fixed; top: 34px; right: max(20px, calc((100vw - 720px) / 2 - 252px)); width: 220px; max-height: calc(100vh - 68px); overflow-y: auto; z-index: 10; font-family: "Noto Serif SC", serif; }
+  .toc-inner { border-left: 2px solid var(--line-strong); padding: 6px 0 6px 14px; }
+  .toc-head { font-family: "IBM Plex Mono", monospace; font-size: 11px; font-weight: 600; letter-spacing: .2em; color: var(--ink); margin-bottom: 10px; }
+  .toc-head .rail-zh { font-family: "Noto Serif SC", serif; letter-spacing: .08em; margin-right: 6px; }
+  .toc ul { list-style: none; padding: 0; margin: 0; }
+  .toc a { text-decoration: none; color: var(--ink-faint); display: block; }
+  .toc a:hover, .toc a.on { color: var(--accent-ink); }
+  .toc .t-sec { margin: 0 0 10px; }
+  .toc .t-sec > a { font-size: 14px; font-weight: 600; color: var(--ink); padding: 4px 0; border-bottom: 1px solid var(--line); }
+  .toc .t-sec > a .n { font-family: "IBM Plex Mono", monospace; font-size: 10.5px; color: var(--ink-faint); font-weight: 400; margin-left: 6px; }
+  .toc .t-grp > a { font-size: 12.5px; font-weight: 600; color: var(--accent-ink); padding: 6px 0 2px; }
+  .toc .t-it > a { font-size: 12px; line-height: 1.45; padding: 3px 0 3px 8px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .toc::-webkit-scrollbar { width: 6px; } .toc::-webkit-scrollbar-thumb { background: var(--line); border-radius: 3px; }
+  .toc-m { display: none; }
+  @media (max-width: 1179px) {
+    .toc { display: none; }
+    .toc-m { display: block; margin: 18px 0 0; border: 1px solid var(--line); border-radius: 3px; background: var(--surface); padding: 10px 14px; font-family: "Noto Serif SC", serif; }
+    .toc-m summary { cursor: pointer; font-weight: 600; font-size: 15px; color: var(--ink); }
+    .toc-m ul { list-style: none; padding: 0; margin: 8px 0 0; }
+    .toc-m a { text-decoration: none; color: var(--ink-faint); display: block; padding: 3px 0; }
+    .toc-m .t-sec > a { color: var(--ink); font-weight: 600; } .toc-m .t-grp > a { color: var(--accent-ink); padding-left: 8px; }
+    .toc-m .t-it { display: none; }
+    .sec-head, .grp, .entry { scroll-margin-top: 72px; }
+  }
+</style><!-- /FB_EXTRA -->
+<!-- YOHAKU --><style>
+:root{--bg:#f4f1ea;--surface:#f4f1ea;--ink:#23211d;--ink-soft:#23211d;--ink-faint:#8a8478;--line:transparent;--line-strong:transparent;--accent:#23211d;--accent-ink:#23211d;--accent-wash:transparent;--accent-wash-edge:transparent;--shadow:none}
+@media (prefers-color-scheme:dark){:root{--bg:#f4f1ea;--surface:#f4f1ea;--ink:#23211d;--ink-faint:#8a8478}}
+html,body{background:#f4f1ea!important}
+body,body *{font-family:"Noto Serif SC","Noto Serif CJK SC","Songti SC",serif!important;border-color:transparent!important;box-shadow:none!important}
+body{color:#23211d!important;font-size:16px!important;line-height:1.85!important;letter-spacing:.01em;-webkit-font-smoothing:antialiased}
+.wrap{max-width:640px!important}
+/* title: one quiet line */
+.masthead{border:0!important;padding:0!important;margin:56px 0 0!important}
+h1.title{font-family:"Noto Serif SC","Noto Serif CJK SC",serif!important;font-size:30px!important;font-weight:600!important;letter-spacing:.01em!important;line-height:1.2!important}
+h1.title br{display:none}
+h1.title em{font-style:normal!important;color:#23211d!important;font-weight:600!important;margin-left:.25em;font-family:inherit!important}
+.dateline{font-size:13px!important;text-transform:none!important;letter-spacing:.02em!important;color:#8a8478!important;gap:4px 18px!important;padding-top:14px!important}
+.dateline b,.dateline .num{color:#8a8478!important;font-weight:400!important;font-size:13px!important}
+/* summary */
+.lead{background:none!important;border:0!important;padding:0!important;margin:72px 0 0!important}
+.kicker{display:none!important}
+.lead .lead-p,.lead p,.lead h2{font-size:19px!important;line-height:1.95!important;color:#23211d!important;font-weight:400!important}
+.lead .mark{background:none!important;color:#b03a2e!important;font-weight:500!important}
+.lead *{color:#23211d!important;opacity:1!important}.lead .mark{color:#b03a2e!important}
+/* sections */
+.sec-head{margin:120px 0 0!important;display:block!important}
+.sec-head .rule,.sec-head .count{display:none!important}
+.sec-head .lbl .zh-lbl,.sec-head .lbl{font-family:"Noto Serif SC","Noto Serif CJK SC",serif!important;font-size:34px!important;font-weight:600!important;letter-spacing:.12em!important;color:#23211d!important}
+.sec-sum{background:none!important;border:0!important;padding:0!important;margin:24px 0 64px!important;font-size:17px!important;color:#23211d!important}
+.sec-sum .k{display:none!important}
+.sec-sum ol{padding-left:1.2em!important}
+/* entries */
+.entry{padding:0 0 56px!important;border:0!important}
+.name{font-size:17px!important;font-weight:600!important;line-height:1.6!important}
+.name .src{font-size:13px!important;font-weight:400!important;color:#8a8478!important;margin-left:10px!important;letter-spacing:0!important}
+.time{font-size:12px!important;color:#a8a194!important;margin:2px 0 12px!important;font-variant-numeric:tabular-nums}
+.entry p{color:#33302a!important}
+.receipts{gap:14px!important;margin-top:8px!important}
+.receipts a{background:none!important;border:0!important;padding:0!important;color:#23211d!important;font-size:12px!important;text-decoration:none!important}
+.receipts a::before{content:""!important}
+/* rails: lighter, Chinese only */
+.rail-lbl,.toc-head{font-size:0!important}
+.rail-lbl .rail-zh,.toc-head .rail-zh{font-size:12px!important;color:#23211d!important;letter-spacing:.1em!important;font-weight:500!important}
+.rail-count{display:none!important}
+.rail,.toc{font-size:12px!important}
+.a-zh{display:none!important}
+.a-date{color:#8a8478!important;font-size:12px!important;font-weight:400!important;letter-spacing:.02em!important}
+.a-current .a-date{color:#23211d!important}
+.toc-inner{border:0!important;padding:0!important}
+.toc .t-sec>a{font-size:13px!important;font-weight:500!important;border:0!important;color:#23211d!important}
+.toc .t-sec>a .n{display:none!important}
+.toc .t-it>a{color:#8a8478!important;padding-left:0!important}
+.toc a.on{color:#23211d!important}
+a.kw,.zh a.kw{color:inherit!important;text-decoration:none!important;border:0!important;background-image:linear-gradient(rgba(35,33,29,.35),rgba(35,33,29,.35))!important;background-size:100% 1px!important;background-repeat:no-repeat!important;background-position:0 95%!important}a.kw:hover{color:#23211d!important}
+.receipts a:not(:first-child){display:none!important}
+.receipts a:first-child{font-size:0!important}.receipts a:first-child::after{content:"原文";font-size:12px}
+.lead .mark,a.kw:hover{font-weight:600!important}.a-current .a-date{font-weight:600!important}
+.name{font-size:20px!important;font-weight:700!important;color:#1a1814!important;letter-spacing:.02em!important;line-height:1.5!important}
+.name .src{font-size:13px!important;font-weight:400!important}
+.entry p:not(.name):not(.time){font-size:15.5px!important;color:#4a463e!important;font-weight:400!important;line-height:2!important}
+.time{margin:4px 0 16px!important}
+.sec-sum,.sec-sum *{color:#33302a!important}
+.sec-head .lbl .zh-lbl,.sec-head .lbl{font-size:38px!important;font-weight:700!important;color:#1a1814!important}
+h1.title{font-weight:700!important;color:#1a1814!important}
+.mark,.lead .mark{color:#b03a2e!important;background:none!important}
+</style><!-- /YOHAKU -->
+<!-- /FB_RAIL_CSS -->
+
+
+
+<aside class="rail" aria-label="往期归档">
+  <div class="rail-inner">
+    <div class="rail-head">
+      <span class="rail-lbl"><span class="rail-zh">往期</span>Archive</span>
+      <span class="rail-count">50 期</span>
+    </div>
+    <ul class="a-list">
+      <li class="a-current"><a href="digest-2026-12-18.html"><span class="a-date">2026-12-18</span><span class="a-zh">周五 · 2026年12月18日</span></a></li>
+      <li><a href="digest-2026-12-17.html"><span class="a-date">2026-12-17</span><span class="a-zh">周四 · 2026年12月17日</span></a></li>
+      <li><a href="digest-2026-12-14.html"><span class="a-date">2026-12-14</span><span class="a-zh">周一 · 2026年12月14日</span></a></li>
+      <li><a href="digest-2026-12-13.html"><span class="a-date">2026-12-13</span><span class="a-zh">周日 · 2026年12月13日</span></a></li>
+      <li><a href="digest-2026-12-12.html"><span class="a-date">2026-12-12</span><span class="a-zh">周六 · 2026年12月12日</span></a></li>
+      <li><a href="digest-2026-12-11.html"><span class="a-date">2026-12-11</span><span class="a-zh">周五 · 2026年12月11日</span></a></li>
+      <li><a href="digest-2026-12-10.html"><span class="a-date">2026-12-10</span><span class="a-zh">周四 · 2026年12月10日</span></a></li>
+      <li><a href="digest-2026-12-08.html"><span class="a-date">2026-12-08</span><span class="a-zh">周二 · 2026年12月8日</span></a></li>
+      <li><a href="digest-2026-12-07.html"><span class="a-date">2026-12-07</span><span class="a-zh">周一 · 2026年12月7日</span></a></li>
+      <li><a href="digest-2026-12-06.html"><span class="a-date">2026-12-06</span><span class="a-zh">周日 · 2026年12月6日</span></a></li>
+      <li><a href="digest-2026-12-05.html"><span class="a-date">2026-12-05</span><span class="a-zh">周六 · 2026年12月5日</span></a></li>
+      <li><a href="digest-2026-12-04.html"><span class="a-date">2026-12-04</span><span class="a-zh">周五 · 2026年12月4日</span></a></li>
+      <li><a href="digest-2026-12-03.html"><span class="a-date">2026-12-03</span><span class="a-zh">周四 · 2026年12月3日</span></a></li>
+      <li><a href="digest-2026-12-02.html"><span class="a-date">2026-12-02</span><span class="a-zh">周三 · 2026年12月2日</span></a></li>
+      <li><a href="digest-2026-12-01.html"><span class="a-date">2026-12-01</span><span class="a-zh">周二 · 2026年12月1日</span></a></li>
+      <li><a href="digest-2026-11-30.html"><span class="a-date">2026-11-30</span><span class="a-zh">周一 · 2026年11月30日</span></a></li>
+      <li><a href="digest-2026-11-29.html"><span class="a-date">2026-11-29</span><span class="a-zh">周日 · 2026年11月29日</span></a></li>
+      <li><a href="digest-2026-11-28.html"><span class="a-date">2026-11-28</span><span class="a-zh">周六 · 2026年11月28日</span></a></li>
+      <li><a href="digest-2026-11-27.html"><span class="a-date">2026-11-27</span><span class="a-zh">周五 · 2026年11月27日</span></a></li>
+      <li><a href="digest-2026-11-26.html"><span class="a-date">2026-11-26</span><span class="a-zh">周四 · 2026年11月26日</span></a></li>
+      <li><a href="digest-2026-11-25.html"><span class="a-date">2026-11-25</span><span class="a-zh">周三 · 2026年11月25日</span></a></li>
+      <li><a href="digest-2026-11-24.html"><span class="a-date">2026-11-24</span><span class="a-zh">周二 · 2026年11月24日</span></a></li>
+      <li><a href="digest-2026-11-23.html"><span class="a-date">2026-11-23</span><span class="a-zh">周一 · 2026年11月23日</span></a></li>
+      <li><a href="digest-2026-11-22.html"><span class="a-date">2026-11-22</span><span class="a-zh">周日 · 2026年11月22日</span></a></li>
+      <li><a href="digest-2026-11-21.html"><span class="a-date">2026-11-21</span><span class="a-zh">周六 · 2026年11月21日</span></a></li>
+      <li><a href="digest-2026-11-20.html"><span class="a-date">2026-11-20</span><span class="a-zh">周五 · 2026年11月20日</span></a></li>
+      <li><a href="digest-2026-11-19.html"><span class="a-date">2026-11-19</span><span class="a-zh">周四 · 2026年11月19日</span></a></li>
+      <li><a href="digest-2026-11-18.html"><span class="a-date">2026-11-18</span><span class="a-zh">周三 · 2026年11月18日</span></a></li>
+      <li><a href="digest-2026-11-17.html"><span class="a-date">2026-11-17</span><span class="a-zh">周二 · 2026年11月17日</span></a></li>
+      <li><a href="digest-2026-11-16.html"><span class="a-date">2026-11-16</span><span class="a-zh">周一 · 2026年11月16日</span></a></li>
+      <li><a href="digest-2026-11-15.html"><span class="a-date">2026-11-15</span><span class="a-zh">周日 · 2026年11月15日</span></a></li>
+      <li><a href="digest-2026-11-14.html"><span class="a-date">2026-11-14</span><span class="a-zh">周六 · 2026年11月14日</span></a></li>
+      <li><a href="digest-2026-11-13.html"><span class="a-date">2026-11-13</span><span class="a-zh">周五 · 2026年11月13日</span></a></li>
+      <li><a href="digest-2026-11-12.html"><span class="a-date">2026-11-12</span><span class="a-zh">周四 · 2026年11月12日</span></a></li>
+      <li><a href="digest-2026-11-11.html"><span class="a-date">2026-11-11</span><span class="a-zh">周三 · 2026年11月11日</span></a></li>
+      <li><a href="digest-2026-11-10.html"><span class="a-date">2026-11-10</span><span class="a-zh">周二 · 2026年11月10日</span></a></li>
+      <li><a href="digest-2026-11-09.html"><span class="a-date">2026-11-09</span><span class="a-zh">周一 · 2026年11月9日</span></a></li>
+      <li><a href="digest-2026-11-08.html"><span class="a-date">2026-11-08</span><span class="a-zh">周日 · 2026年11月8日</span></a></li>
+      <li><a href="digest-2026-11-07.html"><span class="a-date">2026-11-07</span><span class="a-zh">周六 · 2026年11月7日</span></a></li>
+      <li><a href="digest-2026-11-06.html"><span class="a-date">2026-11-06</span><span class="a-zh">周五 · 2026年11月6日</span></a></li>
+      <li><a href="digest-2026-11-05.html"><span class="a-date">2026-11-05</span><span class="a-zh">周四 · 2026年11月5日</span></a></li>
+      <li><a href="digest-2026-11-04.html"><span class="a-date">2026-11-04</span><span class="a-zh">周三 · 2026年11月4日</span></a></li>
+      <li><a href="digest-2026-11-03.html"><span class="a-date">2026-11-03</span><span class="a-zh">周二 · 2026年11月3日</span></a></li>
+      <li><a href="digest-2026-11-02.html"><span class="a-date">2026-11-02</span><span class="a-zh">周一 · 2026年11月2日</span></a></li>
+      <li><a href="digest-2026-11-01.html"><span class="a-date">2026-11-01</span><span class="a-zh">周日 · 2026年11月1日</span></a></li>
+      <li><a href="digest-2026-10-31.html"><span class="a-date">2026-10-31</span><span class="a-zh">周六 · 2026年10月31日</span></a></li>
+      <li><a href="digest-2026-10-30.html"><span class="a-date">2026-10-30</span><span class="a-zh">周五 · 2026年10月30日</span></a></li>
+      <li><a href="digest-2026-10-29.html"><span class="a-date">2026-10-29</span><span class="a-zh">周四 · 2026年10月29日</span></a></li>
+      <li><a href="digest-2026-10-28.html"><span class="a-date">2026-10-28</span><span class="a-zh">周三 · 2026年10月28日</span></a></li>
+      <li><a href="digest-2026-10-27.html"><span class="a-date">2026-10-27</span><span class="a-zh">周二 · 2026年10月27日</span></a></li>
+    </ul>
+  </div>
+</aside>
+<script src="archive.js"></script>
+<nav class="toc" aria-label="本期目录"><div class="toc-inner"><div class="toc-head"><span class="rail-zh">本期目录</span>Contents</div><ul><li class="t-sec"><a href="#s-1">关于美国的新闻<span class="n">4</span></a><ul><li class="t-it"><a href="#e-2">美国国会推翻特朗普对「爱泼斯坦文件」法案的否决，新法案正式生效</a></li><li class="t-it"><a href="#e-3">美国商务部长卢特尼克就英伟达芯片丑闻在参议院接受激烈质询，称正推进芯片追踪要求</a></li><li class="t-it"><a href="#e-4">美媒披露美国正就潜在对古巴军事行动展开高层规划</a></li><li class="t-it"><a href="#e-5">美国人口增速创历史新低，特朗普政府移民收紧政策致移民 72 年来首现净流出</a></li></ul></li><li class="t-sec"><a href="#s-6">关于欧洲的新闻<span class="n">2</span></a><ul><li class="t-it"><a href="#e-7">欧洲央行年内第三次加息至 2.75%，欧盟确认德科斯出任下任行长</a></li><li class="t-it"><a href="#e-8">英国首相伯纳姆公布十年改革计划，拟在 2030 年前废除上议院并改设民选参议院</a></li></ul></li><li class="t-sec"><a href="#s-9">关于中国的新闻<span class="n">4</span></a><ul><li class="t-it"><a href="#e-10">美国众议院通过法案禁止中国汽车进入美国市场至少 15 年，送交特朗普签署</a></li><li class="t-it"><a href="#e-11">欧盟以「成瘾性设计」对 TikTok 开出创纪录的 19.1 亿欧元罚单</a></li><li class="t-it"><a href="#e-12">市场监管总局因「幽灵外卖」资质审查违规对快手平台罚款 4.17 亿元</a></li><li class="t-it"><a href="#e-13">商务部称中美将落实吉隆坡经贸磋商联合安排进一步延期，美方称正就向华运送原油炼化展开早期磋商</a></li></ul></li><li class="t-sec"><a href="#s-14">关于日本的新闻<span class="n">2</span></a><ul><li class="t-it"><a href="#e-15">日本政府拟于今日内阁会议正式敲定「安保三文件」改定，暂不明文写入「无核三原则」例外</a></li><li class="t-it"><a href="#e-16">日本央行召开货币政策会议，市场预计今日大概率决定加息至 1.5%</a></li></ul></li></ul></div></nav>
+<div class="wrap">
+  <p class="disclaimer">以下内容均为 Grok AI 生成，不代表个人政治立场。</p>
+  <header class="plate">
+    <style>.site-switch{display:flex;gap:28px;justify-content:flex-end;margin:0 0 28px}.site-switch a{font:500 13px/1 -apple-system,Helvetica,Arial,sans-serif!important;letter-spacing:.06em!important;text-decoration:none!important;padding:6px 0!important;color:#9a9a9a!important;border-bottom:1.5px solid transparent!important}.site-switch a.on{color:#111!important;border-bottom-color:#111!important}.site-switch a:hover{color:#111!important}.zh a.kw{color:inherit;text-decoration:underline;text-decoration-color:#c0392b;text-underline-offset:3px}p.disclaimer{margin:24px 0 0!important;font-size:13px!important;line-height:1.7!important;letter-spacing:.04em!important;font-weight:400!important;color:#6f695e!important;background:none!important;border:0!important;padding:0!important}</style><nav class="site-switch"><a href="../ai-builders-digest/">AI Digest</a><a href="../social-digest/" class="on">Social Digest</a><a href="https://summerxia.com/reading-digest/">Reading Digest</a><a href="../pm-digest/">PM Digest</a><a href="../fde-digest/">FDE Digest</a></nav>
+    <div class="masthead">
+      <h1 class="title">Social<br><em>Digest</em></h1>
+    </div>
+
+    <div class="dateline">
+      <span><b>周五 · 2026年12月18日</b></span>
+      <span>收录 2026年12月17日 内容</span>
+      <span><span class="num">12</span> 条新闻</span>
+      <span><span class="num">12</span> 家媒体</span>
+      <span><span class="num">10</span> 条多国对照</span>
+    </div>
+  </header>
+
+<section class="lead reveal">
+  <p class="kicker">Executive Summary</p>
+  <p class="lead-p">12 月 17 日，美国国会两院以压倒性票数<span class="mark">推翻特朗普对「爱泼斯坦文件」法案的否决</span>，新法案正式生效；商务部长卢特尼克因英伟达芯片对华流出丑闻在参议院接受激烈质询，同期美媒披露美方正就<span class="mark">潜在对古巴军事行动</span>展开高层规划。中国相关议题上，美国众议院通过<span class="mark">禁止中国汽车进入美国市场至少 15 年</span>的法案并送交特朗普签署，欧盟则对 TikTok 开出创纪录的<span class="mark"> 19.1 亿欧元罚单</span>。欧洲方面，欧洲央行年内第三次加息至 2.75%，英国首相伯纳姆公布废除上议院的十年改革计划；日本方面，政府拟于今日内阁敲定「安保三文件」改定，日本央行预计将加息至 1.5%。</p>
+</section>
+<details class="toc-m"><summary>本期目录</summary><ul><li class="t-sec"><a href="#s-1">关于美国的新闻<span class="n">4</span></a><ul></ul></li><li class="t-sec"><a href="#s-6">关于欧洲的新闻<span class="n">2</span></a><ul></ul></li><li class="t-sec"><a href="#s-9">关于中国的新闻<span class="n">4</span></a><ul></ul></li><li class="t-sec"><a href="#s-14">关于日本的新闻<span class="n">2</span></a><ul></ul></li></ul></details>
+<div class="sec-head" id="s-1">
+  <span class="lbl"><span class="zh-lbl">关于美国的新闻</span></span>
+  <span class="rule"></span><span class="count">4 条</span>
+</div>
+<div class="sec-sum"><p><span class="k">本章小结</span> 美国国会两院推翻特朗普对「爱泼斯坦文件」法案的否决；商务部长卢特尼克在参议院就英伟达芯片丑闻接受质询；美媒披露美方正就潜在对古巴军事行动展开高层规划；美国人口增速在移民收紧政策下创历史新低。</p><ol><li>美国国会推翻特朗普对「爱泼斯坦文件」法案的否决，新法案正式生效</li><li>美国商务部长卢特尼克就英伟达芯片丑闻在参议院接受激烈质询，称正推进芯片追踪要求</li><li>美媒披露美国正就潜在对古巴军事行动展开高层规划</li></ol></div>
+
+<article class="entry" id="e-2">
+  <div class="byline">
+    <p class="name">美国国会推翻特朗普对「爱泼斯坦文件」法案的否决，新法案正式生效<span class="src">AP · Fox News · BBC · Le Monde · CNN · WSJ · FT · 央视新闻 · 南华早报 · 日经</span></p>
+    <p class="time">12-18 04:41</p>
+  </div>
+  <p class="zh"><a class="kw" href="https://news.google.com/rss/articles/CBMipAFBVV95cUxONHowcEdEVG9hWWF2NHRxcEdzTGlhXzl4Zi1aMXF4bkJHWGp3OGI4Z3l2LWdaaWpaNDdhUXNaU2RjVFJTem5pWXJWVVVMRVVxaExDWEtfY2szQWtua1NMWlhjeUNlS0JwUWJUMmlobXpXZU4taGR4SkJLNHI2M0VWY2R6dGtJS3otVzhVamhTWDVmLVpzVTlkWjlLekpMVkxjQ2ZoUQ?oc=5">AP</a> 与 <a class="kw" href="https://www.bbc.co.uk/news/articles/cqj9mmre7v1mo?at_medium=RSS&amp;at_campaign=rss">BBC</a> 报道，美国国会参众两院迅速以压倒性票数推翻总统特朗普对新「爱泼斯坦文件」法案的否决，使法案正式成为法律；BBC 指出，这场罕见的跨党派反击发生在特朗普否决该法案数小时后，特朗普此前辩称法案危及受害者隐私并让官员面临法律攻击。<a class="kw" href="https://www.lemonde.fr/en/international/article/2026/12/17/us-congress-overrides-trump-s-epstein-veto-after-senate-approval_6806560_4.html">Le Monde</a> 援引投票结果称，参议院以 98 比 1 推翻否决，特朗普随后称自己「没有什么可隐瞒的」。</p>
+  <p class="zh"><a class="kw" href="https://www.foxnews.com/politics/senate-overrides-trumps-epstein-files-veto-tuberville-casts-lone-no-vote">Fox News</a> 强调，参议员图伯维尔（Tommy Tuberville）投下唯一反对票，两党联合迫使司法部推进文件公开；<a class="kw" href="https://news.google.com/rss/articles/CBMingFBVV95cUxNT2lZc0NseF8wRjRMOTZuT2ZiVkhmVGVIT05pSDZsQ0w5bXBCZWVTWVpTNW80TTk5d0xCTFpwZkJXb1E3LURmTGZwSUtXdFA3YzZnMXF0VHRYU001TVcwMi1QT1Q0bU1DTXYwWEhFMGVFMWhZUmJUQ0VRWE1kTm5Pb2RFWDIySjZJQ3d5eHVpaUhsRTNXMlBHLXdiaDB0QQ?oc=5">CNN</a> 报道共和党众议员马西质疑特朗普此前的否决是为了保护自己与朋友，<a class="kw" href="https://news.google.com/rss/articles/CBMiowFBVV95cUxPT3pGYVRfYnBpTmVaSGx5dmtmSi1CWnJXeTVobGlwN0lGT0FKZm9VV0RyLUdiTTh2bk5vekhMd3lIR2t5WWVESDhScnV0eTRTTzVPMDExUUNLWDhYYS0wc1NDcG9BbzZzRlNYNTNQdlA1cDRJOTFtV2VrRXMxYnhtNGUxZ2o0TzI4enptakxVVThGcDlXRjFpSkR6M0xqQjMwb1I4?oc=5">WSJ</a> 则跟进称爱泼斯坦受害者已依据新法起诉司法部官员托德·布兰奇（Todd Blanche）。<a class="kw" href="https://www.ft.com/content/0deb55ce-39e2-401a-a71e-8ff22cd3678c?syn-25a6b1a6=1">FT</a>、<a class="kw" href="https://news.google.com/rss/articles/CBMieEFVX3lxTE80YUhkWGpVRjVHbzJUY2gyQ1RXYzBpa3JleUM2NEw0eU9kTmM0bWQzRWVJcGpERTllWGVVQ1hsTUxJOG9EUTViRDdXN0RHYk5SLVpLcWxHMDFoMEh2ZGZNT0g1NmFmYjdVeGUzZzBMaW5YazJZTzY5Qg?oc=5">央视新闻</a>、<a class="kw" href="https://www.scmp.com/news/world/united-states-canada/article/3378527/us-congress-overrides-epstein-bill-veto-rebuke-trump">南华早报</a>与<a class="kw" href="https://www.nikkei.com/article/DGXZQOGN17CYH0X11C26A2000000/">日经</a>均报道了这一跨党派表决，日经提到共和党议员也罕见反旗。</p>
+  <div class="receipts"><a href="https://news.google.com/rss/articles/CBMipAFBVV95cUxONHowcEdEVG9hWWF2NHRxcEdzTGlhXzl4Zi1aMXF4bkJHWGp3OGI4Z3l2LWdaaWpaNDdhUXNaU2RjVFJTem5pWXJWVVVMRVVxaExDWEtfY2szQWtua1NMWlhjeUNlS0JwUWJUMmlobXpXZU4taGR4SkJLNHI2M0VWY2R6dGtJS3otVzhVamhTWDVmLVpzVTlkWjlLekpMVkxjQ2ZoUQ?oc=5">原文 · AP</a><a href="https://www.foxnews.com/politics/senate-overrides-trumps-epstein-files-veto-tuberville-casts-lone-no-vote">对照 · Fox News</a><a href="https://www.bbc.co.uk/news/articles/cqj9mmre7v1mo?at_medium=RSS&amp;at_campaign=rss">对照 · BBC</a><a href="https://www.lemonde.fr/en/international/article/2026/12/17/us-congress-overrides-trump-s-epstein-veto-after-senate-approval_6806560_4.html">对照 · Le Monde</a><a href="https://news.google.com/rss/articles/CBMingFBVV95cUxNT2lZc0NseF8wRjRMOTZuT2ZiVkhmVGVIT05pSDZsQ0w5bXBCZWVTWVpTNW80TTk5d0xCTFpwZkJXb1E3LURmTGZwSUtXdFA3YzZnMXF0VHRYU001TVcwMi1QT1Q0bU1DTXYwWEhFMGVFMWhZUmJUQ0VRWE1kTm5Pb2RFWDIySjZJQ3d5eHVpaUhsRTNXMlBHLXdiaDB0QQ?oc=5">对照 · CNN</a><a href="https://news.google.com/rss/articles/CBMiowFBVV95cUxPT3pGYVRfYnBpTmVaSGx5dmtmSi1CWnJXeTVobGlwN0lGT0FKZm9VV0RyLUdiTTh2bk5vekhMd3lIR2t5WWVESDhScnV0eTRTTzVPMDExUUNLWDhYYS0wc1NDcG9BbzZzRlNYNTNQdlA1cDRJOTFtV2VrRXMxYnhtNGUxZ2o0TzI4enptakxVVThGcDlXRjFpSkR6M0xqQjMwb1I4?oc=5">对照 · WSJ</a><a href="https://www.ft.com/content/0deb55ce-39e2-401a-a71e-8ff22cd3678c?syn-25a6b1a6=1">对照 · FT</a><a href="https://news.google.com/rss/articles/CBMieEFVX3lxTE80YUhkWGpVRjVHbzJUY2gyQ1RXYzBpa3JleUM2NEw0eU9kTmM0bWQzRWVJcGpERTllWGVVQ1hsTUxJOG9EUTViRDdXN0RHYk5SLVpLcWxHMDFoMEh2ZGZNT0g1NmFmYjdVeGUzZzBMaW5YazJZTzY5Qg?oc=5">对照 · 央视新闻</a><a href="https://www.scmp.com/news/world/united-states-canada/article/3378527/us-congress-overrides-epstein-bill-veto-rebuke-trump">对照 · 南华早报</a><a href="https://www.nikkei.com/article/DGXZQOGN17CYH0X11C26A2000000/">对照 · 日经</a></div>
+</article>
+
+<article class="entry" id="e-3">
+  <div class="byline">
+    <p class="name">美国商务部长卢特尼克就英伟达芯片丑闻在参议院接受激烈质询，称正推进芯片追踪要求<span class="src">BBC · AP · Reuters · FT · WSJ · Le Monde · 南华早报</span></p>
+    <p class="time">12-18 07:22</p>
+  </div>
+  <p class="zh"><a class="kw" href="https://www.bbc.co.uk/news/articles/c5dj11rl8jz9o?at_medium=RSS&amp;at_campaign=rss">BBC</a> 与 <a class="kw" href="https://news.google.com/rss/articles/CBMipwFBVV95cUxNWWwyYkNQZ1lTNmN0cENRQ0RyWXJ2dnZLdVl1SG45U29XMWloMDNZNjJycWlqbnhpY0c4c0F5elBjb09LT2FDNFRSZ3VtOEctZU1feWZPUlhQYVBBOGJqWGhscEN3UEFxdXgwSkVuaFBjakNZZWhXdGZ3dDJwRmlpNmp4cWFDSVA1TEpoRWlqcU1SR2N5clM3cXFiaVhKaW1NS2lSck1hZw?oc=5">AP</a> 报道，美国商务部长霍华德·卢特尼克（Howard Lutnick）在参议院银行委员会就英伟达 AI 芯片流向中国的丑闻接受激烈质询时否认失职，并将责任推给他人；<a class="kw" href="https://news.google.com/rss/articles/CBMijwFBVV95cUxPZDRWbzlVUUcwaU5vcUNYZUFqQUwyampnZ2VCckxpLUNxOFlMem5odVVyVjJSQ3dlWXJBSnUtbEtBTmxLeDZLcFgtZDBRLXlSNVVXakNVdEx1aF9xWGdPemxoWEZrbTZqbjR0U1I5UXRRdXpoeVNiUi1JTEhFM2tJVEhyeXFNWXE3Wi1Db0t2MA?oc=5">Reuters</a> 报道，卢特尼克在听证会上表示，美方正在制定芯片追踪要求。</p>
+  <p class="zh"><a class="kw" href="https://www.ft.com/content/76c7daff-165c-48a3-9091-5a840f5c0579?syn-25a6b1a6=1">FT</a> 的角度聚焦内阁裂痕：其报道称卢特尼克在听证会上将英伟达丑闻归咎于财长贝森特及其他特朗普政府官员，且美国司法部长对卢特尼克声称嫌疑人 Alice Huang 即将被起诉的说法表示质疑。<a class="kw" href="https://news.google.com/rss/articles/CBMiwgFBVV95cUxPbVJvN09JOVh1dGJYN1B1elRvVEVPbDJQdkF3QllMM0tyZU1SVUp4NXJyRm0xRFUyeW8xUkxXUi0waVNGYkZXTnVKdjBPMkk4SHJFLTREQWJRYlNnNlM4ZmFvOW5idUhKa0lxNjJhdkxULVJMbzJHRXZ1bGZDWmNmTVlsWGlZTG5keWw1YTQ0VG0yNlYtRVhieWEtMkxmMnlvZmJzMnZtcDhQT1FFRkRiRmpWOHNHYXdhVEN5ZnhXbHd2QQ?oc=5">WSJ</a> 记录了参议员沃伦对卢特尼克的尖锐质问，<a class="kw" href="https://www.lemonde.fr/en/international/article/2026/12/17/defiant-us-commerce-secretary-lutnick-defends-actions-in-senate-testimony-on-nvidia-scandal_6806494_4.html">Le Monde</a> 与<a class="kw" href="https://www.scmp.com/news/china/diplomacy/article/3378534/why-howard-lutnick-testifying-us-congress-about-nvidia-5-key-takeaways">南华早报</a>则指出，卢特尼克面对的是来自共和、民主两党议员的联合炮火。</p>
+  <div class="receipts"><a href="https://www.bbc.co.uk/news/articles/c5dj11rl8jz9o?at_medium=RSS&amp;at_campaign=rss">原文 · BBC</a><a href="https://news.google.com/rss/articles/CBMipwFBVV95cUxNWWwyYkNQZ1lTNmN0cENRQ0RyWXJ2dnZLdVl1SG45U29XMWloMDNZNjJycWlqbnhpY0c4c0F5elBjb09LT2FDNFRSZ3VtOEctZU1feWZPUlhQYVBBOGJqWGhscEN3UEFxdXgwSkVuaFBjakNZZWhXdGZ3dDJwRmlpNmp4cWFDSVA1TEpoRWlqcU1SR2N5clM3cXFiaVhKaW1NS2lSck1hZw?oc=5">对照 · AP</a><a href="https://news.google.com/rss/articles/CBMijwFBVV95cUxPZDRWbzlVUUcwaU5vcUNYZUFqQUwyampnZ2VCckxpLUNxOFlMem5odVVyVjJSQ3dlWXJBSnUtbEtBTmxLeDZLcFgtZDBRLXlSNVVXakNVdEx1aF9xWGdPemxoWEZrbTZqbjR0U1I5UXRRdXpoeVNiUi1JTEhFM2tJVEhyeXFNWXE3Wi1Db0t2MA?oc=5">对照 · Reuters</a><a href="https://www.ft.com/content/76c7daff-165c-48a3-9091-5a840f5c0579?syn-25a6b1a6=1">对照 · FT</a><a href="https://news.google.com/rss/articles/CBMiwgFBVV95cUxPbVJvN09JOVh1dGJYN1B1elRvVEVPbDJQdkF3QllMM0tyZU1SVUp4NXJyRm0xRFUyeW8xUkxXUi0waVNGYkZXTnVKdjBPMkk4SHJFLTREQWJRYlNnNlM4ZmFvOW5idUhKa0lxNjJhdkxULVJMbzJHRXZ1bGZDWmNmTVlsWGlZTG5keWw1YTQ0VG0yNlYtRVhieWEtMkxmMnlvZmJzMnZtcDhQT1FFRkRiRmpWOHNHYXdhVEN5ZnhXbHd2QQ?oc=5">对照 · WSJ</a><a href="https://www.lemonde.fr/en/international/article/2026/12/17/defiant-us-commerce-secretary-lutnick-defends-actions-in-senate-testimony-on-nvidia-scandal_6806494_4.html">对照 · Le Monde</a><a href="https://www.scmp.com/news/china/diplomacy/article/3378534/why-howard-lutnick-testifying-us-congress-about-nvidia-5-key-takeaways">对照 · 南华早报</a></div>
+</article>
+
+<article class="entry" id="e-4">
+  <div class="byline">
+    <p class="name">美媒披露美国正就潜在对古巴军事行动展开高层规划<span class="src">CNN · DW · NYT</span></p>
+    <p class="time">12-18 06:36</p>
+  </div>
+  <p class="zh"><a class="kw" href="https://news.google.com/rss/articles/CBMijgFBVV95cUxNaGZmbTF0T19KbVltYnZjUkp3QUxDNURGN3QxTVVQQzNSOWdzeWFaQTRUNWJkdUNSYTVRb2FFMzlBeFZVRVdJdjBmcTdTUG5WSTBJNWplX1JJUmstb1VjY05rVmxUcFdMR3h2Z0RxR0xJWHNpdTRGUmJUMGEtU0NhTWpoRzI4UU1MenZsejBR?oc=5">CNN</a> 援引消息人士独家披露，美方正在就针对古巴的潜在军事行动展开高层规划。<a class="kw" href="https://www.dw.com/en/could-trump-push-for-military-intervention-in-cuba/a-80242821?maca=en-rss-en-world-4025-rdf">DW</a> 在背景分析中指出，据称美方一直在向古巴领导层施压，要求其流亡海外，否则可能面临军事行动，并质疑特朗普是否试图复制此前在委内瑞拉的做法。</p>
+  <p class="zh"><a class="kw" href="https://www.nytimes.com/2026/12/16/world/americas/cuba-economy-us-takeover.html">NYT</a> 从经济维度切入称，美国对古巴经济的接管「已经开始」：特朗普政府吓退了其他国家与古巴的贸易往来，使美国自古巴革命以来首次成为该岛最主要的燃料和食品供应国。</p>
+  <div class="receipts"><a href="https://news.google.com/rss/articles/CBMijgFBVV95cUxNaGZmbTF0T19KbVltYnZjUkp3QUxDNURGN3QxTVVQQzNSOWdzeWFaQTRUNWJkdUNSYTVRb2FFMzlBeFZVRVdJdjBmcTdTUG5WSTBJNWplX1JJUmstb1VjY05rVmxUcFdMR3h2Z0RxR0xJWHNpdTRGUmJUMGEtU0NhTWpoRzI4UU1MenZsejBR?oc=5">原文 · CNN</a><a href="https://www.dw.com/en/could-trump-push-for-military-intervention-in-cuba/a-80242821?maca=en-rss-en-world-4025-rdf">对照 · DW</a><a href="https://www.nytimes.com/2026/12/16/world/americas/cuba-economy-us-takeover.html">对照 · NYT</a></div>
+</article>
+
+<article class="entry" id="e-5">
+  <div class="byline">
+    <p class="name">美国人口增速创历史新低，特朗普政府移民收紧政策致移民 72 年来首现净流出<span class="src">AP · 日经 · 朝日新闻</span></p>
+    <p class="time">12-18 06:06</p>
+  </div>
+  <p class="zh"><a class="kw" href="https://news.google.com/rss/articles/CBMipgFBVV95cUxPcW1HYlVFbU5oM3R1Rnh6LU5jV2I4dXlEUUFnV2N5SkptaWlIU0hDY3dQU2I3RHRkTzZ1ZTA3a2NqWndkcEJMRjNTYlhCQ0daTFB6UEVucFcyai1ka3V3VGRWZ0VKY1U2Q3FwQ0tqQU0yWjlCdmJiR2JPbjdCM2hYWUQ2VlRtYkYwNUZPUWlSYkQtamVBSWM0WUcxV2FpcWpEM0owMWxR?oc=5">AP</a> 报道，在特朗普政府强硬的移民收紧政策影响下，美国人口增速降至有记录以来最低水平。</p>
+  <p class="zh"><a class="kw" href="https://www.nikkei.com/article/DGXZQOGN11C130R11C26A2000000/">日经</a>补充数据称，美国移民 72 年来首次出现净流出，同期美国人口增长率跌至 0.15% 的历史新低；<a class="kw" href="http://www.asahi.com/articles/ASVDK6KK0VDKUHBI02BM.html?ref=rss">朝日新闻</a>也以特朗普政府移民强硬策影响为重点跟进了这一人口统计结果。</p>
+  <div class="receipts"><a href="https://news.google.com/rss/articles/CBMipgFBVV95cUxPcW1HYlVFbU5oM3R1Rnh6LU5jV2I4dXlEUUFnV2N5SkptaWlIU0hDY3dQU2I3RHRkTzZ1ZTA3a2NqWndkcEJMRjNTYlhCQ0daTFB6UEVucFcyai1ka3V3VGRWZ0VKY1U2Q3FwQ0tqQU0yWjlCdmJiR2JPbjdCM2hYWUQ2VlRtYkYwNUZPUWlSYkQtamVBSWM0WUcxV2FpcWpEM0owMWxR?oc=5">原文 · AP</a><a href="https://www.nikkei.com/article/DGXZQOGN11C130R11C26A2000000/">对照 · 日经</a><a href="http://www.asahi.com/articles/ASVDK6KK0VDKUHBI02BM.html?ref=rss">对照 · 朝日新闻</a></div>
+</article>
+
+<p class="note">说明：美方针对古巴的潜在军事规划与经济施压涉及拉美，因由美国高层政策与军方动向主导，归入本章。本期 Guardian、NHK 窗口内无条目，环球时报与共同社 RSS 未返回有效标题。</p>
+<div class="sec-head" id="s-6">
+  <span class="lbl"><span class="zh-lbl">关于欧洲的新闻</span></span>
+  <span class="rule"></span><span class="count">2 条</span>
+</div>
+<div class="sec-sum"><p><span class="k">本章小结</span> 欧洲央行年内第三次加息至 2.75% 以应对能源通胀，同时欧盟确认德科斯出任下任行长；英国首相伯纳姆公布十年改革计划，拟于 2030 年前废除上议院并改设民选参议院。</p><ol><li>欧洲央行年内第三次加息至 2.75%，欧盟确认德科斯出任下任行长</li><li>英国首相伯纳姆公布十年改革计划，拟在 2030 年前废除上议院并改设民选参议院</li></ol></div>
+
+<article class="entry" id="e-7">
+  <div class="byline">
+    <p class="name">欧洲央行年内第三次加息至 2.75%，欧盟确认德科斯出任下任行长<span class="src">AP · FT · Le Monde · DW · 新华社</span></p>
+    <p class="time">12-17 22:48</p>
+  </div>
+  <p class="zh"><a class="kw" href="https://news.google.com/rss/articles/CBMioAFBVV95cUxQT1F4VnZfU0pCOUJNcnMxb2NmY0x2MkliZzdsSWEyajdDNlJ2NnZPdEpRbEd0Q01Dazdfb0REN3JhbTljSVJzV2lBeHJkaFoxT0xDNTdwTmpzcGdRSS1waWpVY2FYdlJHQXBOaDJPdmRxR3RfUUQ4NXlGMWZ2Nm1VNk5xNG1MLUdlRWZRWXAzeW5wMHVHWjM3enEySGxzN0tU?oc=5">AP</a>、<a class="kw" href="https://www.ft.com/content/123215b3-f2d6-4384-893d-9215f625a83a?syn-25a6b1a6=1">FT</a>、<a class="kw" href="https://www.lemonde.fr/en/international/article/2026/12/17/european-central-bank-raises-interest-rates-again-amid-persistent-energy-shock_6806330_4.html">Le Monde</a> 与 <a class="kw" href="https://www.dw.com/en/ecb-raises-interest-rates-again-amid-iran-war-energy-inflation/a-80254905?maca=en-rss-en-world-4025-rdf">DW</a> 报道，欧洲央行 17 日宣布加息 25 个基点至 2.75%，为 2026 年内第三次加息，理由是伊朗战争引发的能源冲击持续推高通胀并迫使央行上调通胀预期。<a class="kw" href="https://news.google.com/rss/articles/CBMif0FVX3lxTE92bUxENnoyaS16T1pNanJhTDE4a3pmVnRtbHE0QXZCLWEzTmoxWnhFeExHVzJIb242MUl5S3g0cDk2QmhpN09LZV96YVU2WHprX1ZDR2NBRDBLUjRwNGdnaGI1SWNCMENKd1d6N0NGV1NkcGJYSjdCNEJXR3N3Skk?oc=5">新华社</a>报道，欧洲理事会同日正式任命西班牙前央行行长巴勃罗·埃尔南德斯·德科斯（Pablo Hernández de Cos）接替拉加德出任下任欧洲央行行长。</p>
+  <div class="receipts"><a href="https://news.google.com/rss/articles/CBMioAFBVV95cUxQT1F4VnZfU0pCOUJNcnMxb2NmY0x2MkliZzdsSWEyajdDNlJ2NnZPdEpRbEd0Q01Dazdfb0REN3JhbTljSVJzV2lBeHJkaFoxT0xDNTdwTmpzcGdRSS1waWpVY2FYdlJHQXBOaDJPdmRxR3RfUUQ4NXlGMWZ2Nm1VNk5xNG1MLUdlRWZRWXAzeW5wMHVHWjM3enEySGxzN0tU?oc=5">原文 · AP</a><a href="https://www.ft.com/content/123215b3-f2d6-4384-893d-9215f625a83a?syn-25a6b1a6=1">对照 · FT</a><a href="https://www.lemonde.fr/en/international/article/2026/12/17/european-central-bank-raises-interest-rates-again-amid-persistent-energy-shock_6806330_4.html">对照 · Le Monde</a><a href="https://www.dw.com/en/ecb-raises-interest-rates-again-amid-iran-war-energy-inflation/a-80254905?maca=en-rss-en-world-4025-rdf">对照 · DW</a><a href="https://news.google.com/rss/articles/CBMif0FVX3lxTE92bUxENnoyaS16T1pNanJhTDE4a3pmVnRtbHE0QXZCLWEzTmoxWnhFeExHVzJIb242MUl5S3g0cDk2QmhpN09LZV96YVU2WHprX1ZDR2NBRDBLUjRwNGdnaGI1SWNCMENKd1d6N0NGV1NkcGJYSjdCNEJXR3N3Skk?oc=5">对照 · 新华社</a></div>
+</article>
+
+<article class="entry" id="e-8">
+  <div class="byline">
+    <p class="name">英国首相伯纳姆公布十年改革计划，拟在 2030 年前废除上议院并改设民选参议院<span class="src">Reuters · AP · FT · Le Monde · NYT</span></p>
+    <p class="time">12-18 02:11</p>
+  </div>
+  <p class="zh"><a class="kw" href="https://news.google.com/rss/articles/CBMiqAFBVV95cUxQUUM4RTY0R2dUc0xKYU9iM1N5LVVkOFNKalBPbHoyRno2bFE3RUlQb1hvX2VWanZqTUp5YnFpeWU1cTNGaGFzM1J4VkxaOXF3NHBIZm1wclY3VFVsc1hJTFVuTERueFBGQUltNU9uajBPeGRXMjBCVG1YMlpNQmdVdXJpRmJOZV90aXZNM3lJSmJqQTNYakVjS3RxSUlJelVEZnJUMS1ORGs?oc=5">Reuters</a>、<a class="kw" href="https://news.google.com/rss/articles/CBMikgFBVV95cUxOc25sVV9LbU5oUmE1YXVmdnotRTRKbjBHd2ZWYTRoSlk2eFRwejIxVTNIRHdiMHFiVy1HSGNTbFcyZmxRVHpFd0otcXdSXy1Nd05rLWlwVnlRQUxCMUdMdWphM3I5VmRjckNpUF82ZGVBZGd2OFZMR25JS2dNZ3hkdXRsNUpqUEtkSGQ2YmdSVDBRQQ?oc=5">AP</a>、<a class="kw" href="https://www.lemonde.fr/en/international/article/2026/12/17/pm-burnham-unveils-10-year-plan-to-power-up-britain_6806230_4.html">Le Monde</a> 与 <a class="kw" href="https://www.nytimes.com/2026/12/17/world/europe/burnham-uk-abolish-house-of-lords.html">NYT</a> 报道，英国首相安迪·伯纳姆（Andy Burnham）公布 200 页「Hope for Britain」十年改革计划，誓言在 2030 年前废除拥有 700 年历史的非民选上议院并改设民选参议院，同时提出将经营不善的水务公司国有化及改革住房政策。<a class="kw" href="https://www.ft.com/content/d79b867f-7b10-4684-8163-ba284c293fc7?syn-25a6b1a6=1">FT</a> 的角度显示阻力不小：上议院贵族对废除计划强烈反弹，查尔斯国王也对设立新参议院的提议表达关切。</p>
+  <div class="receipts"><a href="https://news.google.com/rss/articles/CBMiqAFBVV95cUxQUUM4RTY0R2dUc0xKYU9iM1N5LVVkOFNKalBPbHoyRno2bFE3RUlQb1hvX2VWanZqTUp5YnFpeWU1cTNGaGFzM1J4VkxaOXF3NHBIZm1wclY3VFVsc1hJTFVuTERueFBGQUltNU9uajBPeGRXMjBCVG1YMlpNQmdVdXJpRmJOZV90aXZNM3lJSmJqQTNYakVjS3RxSUlJelVEZnJUMS1ORGs?oc=5">原文 · Reuters</a><a href="https://news.google.com/rss/articles/CBMikgFBVV95cUxOc25sVV9LbU5oUmE1YXVmdnotRTRKbjBHd2ZWYTRoSlk2eFRwejIxVTNIRHdiMHFiVy1HSGNTbFcyZmxRVHpFd0otcXdSXy1Nd05rLWlwVnlRQUxCMUdMdWphM3I5VmRjckNpUF82ZGVBZGd2OFZMR25JS2dNZ3hkdXRsNUpqUEtkSGQ2YmdSVDBRQQ?oc=5">对照 · AP</a><a href="https://www.ft.com/content/d79b867f-7b10-4684-8163-ba284c293fc7?syn-25a6b1a6=1">对照 · FT</a><a href="https://www.lemonde.fr/en/international/article/2026/12/17/pm-burnham-unveils-10-year-plan-to-power-up-britain_6806230_4.html">对照 · Le Monde</a><a href="https://www.nytimes.com/2026/12/17/world/europe/burnham-uk-abolish-house-of-lords.html">对照 · NYT</a></div>
+</article>
+
+<p class="note">说明：欧洲央行加息与新行长任命、英国十年改革与废除上议院计划为当日最重要的两项欧洲政经动向，按分栏要求保留两条。</p>
+<div class="sec-head" id="s-9">
+  <span class="lbl"><span class="zh-lbl">关于中国的新闻</span></span>
+  <span class="rule"></span><span class="count">4 条</span>
+</div>
+<div class="sec-sum"><p><span class="k">本章小结</span> 美国众议院通过法案禁止中国汽车进入美国市场至少 15 年并送交特朗普签署；欧盟以「成瘾性设计」对 TikTok 罚款 19.1 亿欧元；市场监管总局因「幽灵外卖」对快手罚款 4.17 亿元；中美经贸磋商联合安排将进一步延期，美方称正就向华运送原油炼化展开早期磋商。</p><ol><li>美国众议院通过法案禁止中国汽车进入美国市场至少 15 年，送交特朗普签署</li><li>欧盟以「成瘾性设计」对 TikTok 开出创纪录的 19.1 亿欧元罚单</li><li>市场监管总局因「幽灵外卖」资质审查违规对快手平台罚款 4.17 亿元</li></ol></div>
+
+<article class="entry" id="e-10">
+  <div class="byline">
+    <p class="name">美国众议院通过法案禁止中国汽车进入美国市场至少 15 年，送交特朗普签署<span class="src">Reuters · AP · FT · 南华早报 · 日经</span></p>
+    <p class="time">12-18 07:23</p>
+  </div>
+  <p class="zh"><a class="kw" href="https://news.google.com/rss/articles/CBMimwFBVV95cUxQZFQ1X0lVM0hhQ196Y2xWVHlVbHNOdFByTTJ1YzY3Z0dUYUluaDlnLUxRcnZ1MmpYQmkxOWR5bVoxbmxsRHo5UEJibDJIS1ZGd2lxMkprVnNBek1SOTNPWEZQY1JKUU9TNjNQcGVtd09HZzcySEdrUlM4VFUtRnVnSWNoUGFSVkpKQW1zZUhCMzZQVVRNZGJGZ2NpTQ?oc=5">Reuters</a> 与 <a class="kw" href="https://news.google.com/rss/articles/CBMikwFBVV95cUxNR1FYUnI1aFYycENsQ2VaSmZObFhScklsTEYtRS05a3ZIZGktbjZQVHZ6cWVnZWhvRjJVSW5ZeXVNZWxlYTB3RXRCUTV6dUxvem92MmQ1XzFJbFduQXIxbl9rSHgzZk56OEdNWEtHRnIxZkFQWE5nQzV1ZGFrUnBvTlExVVVITmxFNURNZXdjVVVDdlk?oc=5">AP</a> 报道，美国众议院投票通过禁止中国关联汽车进入美国市场至少 15 年的法案，完成国会两院表决程序并送交总统特朗普签署；AP 称该法案对美国本土车企构成利好。</p>
+  <p class="zh"><a class="kw" href="https://www.ft.com/content/e6350631-da3e-48c3-acf8-701787fb7be1?syn-25a6b1a6=1">FT</a> 引述美国议员的话称，立法旨在防止美国汽车制造业「灭绝」；<a class="kw" href="https://www.scmp.com/news/china/diplomacy/article/3378532/us-house-votes-approve-chinese-car-ban-sends-trump">南华早报</a>与<a class="kw" href="https://www.nikkei.com/article/DGXZQOGN17CWG0X11C26A2000000/">日经</a>亦跟进报道称，该法案待特朗普签署后即正式生效。</p>
+  <div class="receipts"><a href="https://news.google.com/rss/articles/CBMimwFBVV95cUxQZFQ1X0lVM0hhQ196Y2xWVHlVbHNOdFByTTJ1YzY3Z0dUYUluaDlnLUxRcnZ1MmpYQmkxOWR5bVoxbmxsRHo5UEJibDJIS1ZGd2lxMkprVnNBek1SOTNPWEZQY1JKUU9TNjNQcGVtd09HZzcySEdrUlM4VFUtRnVnSWNoUGFSVkpKQW1zZUhCMzZQVVRNZGJGZ2NpTQ?oc=5">原文 · Reuters</a><a href="https://news.google.com/rss/articles/CBMikwFBVV95cUxNR1FYUnI1aFYycENsQ2VaSmZObFhScklsTEYtRS05a3ZIZGktbjZQVHZ6cWVnZWhvRjJVSW5ZeXVNZWxlYTB3RXRCUTV6dUxvem92MmQ1XzFJbFduQXIxbl9rSHgzZk56OEdNWEtHRnIxZkFQWE5nQzV1ZGFrUnBvTlExVVVITmxFNURNZXdjVVVDdlk?oc=5">对照 · AP</a><a href="https://www.ft.com/content/e6350631-da3e-48c3-acf8-701787fb7be1?syn-25a6b1a6=1">对照 · FT</a><a href="https://www.scmp.com/news/china/diplomacy/article/3378532/us-house-votes-approve-chinese-car-ban-sends-trump">对照 · 南华早报</a><a href="https://www.nikkei.com/article/DGXZQOGN17CWG0X11C26A2000000/">对照 · 日经</a></div>
+</article>
+
+<article class="entry" id="e-11">
+  <div class="byline">
+    <p class="name">欧盟以「成瘾性设计」对 TikTok 开出创纪录的 19.1 亿欧元罚单<span class="src">Le Monde · Reuters · BBC · AP · WSJ · 财新 · 朝日新闻</span></p>
+    <p class="time">12-17 20:52</p>
+  </div>
+  <p class="zh"><a class="kw" href="https://www.lemonde.fr/en/pixels/article/2026/12/17/eu-slaps-tiktok-with-record-1-91-billion-fine-over-addictive-design_6806263_13.html">Le Monde</a>、<a class="kw" href="https://news.google.com/rss/articles/CBMipgFBVV95cUxPZG5iS0ZlVGkzLUtxRHdFS1MxRl9MVG1MTFZob2JrM0xNUnl4QW9ESXpNRDZCUjF6a183REp0MkVFNHBXZFd0WmdodWVEQ2ljTEVicXh6dWlkdXpnWVdHRFRPbzZjT2tGUHdUWGhwc0htck5OUm5LdlhTUmtDOFR0Qi04QWRPdkMwaXpGRnprVGs3N3R6ZTNlR2xUX2FQMTQzN1h6THlB?oc=5">Reuters</a> 与 <a class="kw" href="https://news.google.com/rss/articles/CBMiogFBVV95cUxQRjVUSzlyZEhJY1E2cGN4cF96R1lSSGJLQ1JaRGw3SlJ3Q1N2aHpWZndDNklkb3hHbXZuLWNNNE04Z1RhY2dZTndwZHRsQm9sTkhYNkFoN1NXakdONWdqNGJCOC1jTld4RjVQelRCOHIxcXdwS2FMQ2U2ei0tSC1OX2hpRmM4YmIyUEJuWlhYbW55VGlxbVhHd0NaTDhyU1k1bkE?oc=5">AP</a> 报道，欧盟委员会以「成瘾性设计」对 TikTok 开出创纪录的 19.1 亿欧元（约合 20 亿美元）罚单，指其诱导用户持续刷屏的功能对用户——尤其是未成年人和弱势成年人——的身心健康造成有害影响。</p>
+  <p class="zh"><a class="kw" href="https://www.bbc.co.uk/news/articles/cqe8770kw60go?at_medium=RSS&amp;at_campaign=rss">BBC</a> 报道，欧盟同时要求 TikTok 停止相关成瘾性功能，TikTok 回应称强烈反对该决定并将提出上诉。<a class="kw" href="https://news.google.com/rss/articles/CBMilAFBVV95cUxQa0JfR2hTNG1VMW50cWY1MG4tdl9VRmJwRDRLeXo2TXpuZUpvbWpadnJTdU1ZMDhzbDA0aHFRS24yUnJJRzVoRGsxOHZBa0NtME11ejhhN0gxSG1fRkFMWFRFMDI5ZUxOdWV6UU1tM1R5VEdSR0g3cUcwNFpycndRWm51WkNPRXBYY1VPM3JwdVZtcTI1?oc=5">WSJ</a>、<a class="kw" href="https://news.google.com/rss/articles/CBMipwFBVV95cUxQUmJMWlM5Ti1XaTZUME96ZEpCSVNHbU9sSkREbklYc2ZUbHhIUU1CNWFIMzUzNjVnMENCdDdpSlVvV01DRk9XcllyTWRvc1B5bUk1X3FLNVlxM2dVWG9jVTNDbGhXVEtsNkY2SnZNRFhNME9GQlFKcXRNYUxKX0ZJbXlmYklneGYzMnQ5dEVqNFgwZ0F6ZF9IZjNQSW8xTWVaRHoyUFViNA?oc=5">财新</a>与<a class="kw" href="http://www.asahi.com/articles/ASVDK3GXNVDKUHBI001M.html?ref=rss">朝日新闻</a>均将此作为重点科技监管事件报道，朝日新闻换算罚金约为 3310 亿日元。</p>
+  <div class="receipts"><a href="https://www.lemonde.fr/en/pixels/article/2026/12/17/eu-slaps-tiktok-with-record-1-91-billion-fine-over-addictive-design_6806263_13.html">原文 · Le Monde</a><a href="https://news.google.com/rss/articles/CBMipgFBVV95cUxPZG5iS0ZlVGkzLUtxRHdFS1MxRl9MVG1MTFZob2JrM0xNUnl4QW9ESXpNRDZCUjF6a183REp0MkVFNHBXZFd0WmdodWVEQ2ljTEVicXh6dWlkdXpnWVdHRFRPbzZjT2tGUHdUWGhwc0htck5OUm5LdlhTUmtDOFR0Qi04QWRPdkMwaXpGRnprVGs3N3R6ZTNlR2xUX2FQMTQzN1h6THlB?oc=5">对照 · Reuters</a><a href="https://www.bbc.co.uk/news/articles/cqe8770kw60go?at_medium=RSS&amp;at_campaign=rss">对照 · BBC</a><a href="https://news.google.com/rss/articles/CBMiogFBVV95cUxQRjVUSzlyZEhJY1E2cGN4cF96R1lSSGJLQ1JaRGw3SlJ3Q1N2aHpWZndDNklkb3hHbXZuLWNNNE04Z1RhY2dZTndwZHRsQm9sTkhYNkFoN1NXakdONWdqNGJCOC1jTld4RjVQelRCOHIxcXdwS2FMQ2U2ei0tSC1OX2hpRmM4YmIyUEJuWlhYbW55VGlxbVhHd0NaTDhyU1k1bkE?oc=5">对照 · AP</a><a href="https://news.google.com/rss/articles/CBMilAFBVV95cUxQa0JfR2hTNG1VMW50cWY1MG4tdl9VRmJwRDRLeXo2TXpuZUpvbWpadnJTdU1ZMDhzbDA0aHFRS24yUnJJRzVoRGsxOHZBa0NtME11ejhhN0gxSG1fRkFMWFRFMDI5ZUxOdWV6UU1tM1R5VEdSR0g3cUcwNFpycndRWm51WkNPRXBYY1VPM3JwdVZtcTI1?oc=5">对照 · WSJ</a><a href="https://news.google.com/rss/articles/CBMipwFBVV95cUxQUmJMWlM5Ti1XaTZUME96ZEpCSVNHbU9sSkREbklYc2ZUbHhIUU1CNWFIMzUzNjVnMENCdDdpSlVvV01DRk9XcllyTWRvc1B5bUk1X3FLNVlxM2dVWG9jVTNDbGhXVEtsNkY2SnZNRFhNME9GQlFKcXRNYUxKX0ZJbXlmYklneGYzMnQ5dEVqNFgwZ0F6ZF9IZjNQSW8xTWVaRHoyUFViNA?oc=5">对照 · 财新</a><a href="http://www.asahi.com/articles/ASVDK3GXNVDKUHBI001M.html?ref=rss">对照 · 朝日新闻</a></div>
+</article>
+
+<article class="entry" id="e-12">
+  <div class="byline">
+    <p class="name">市场监管总局因「幽灵外卖」资质审查违规对快手平台罚款 4.17 亿元<span class="src">央视新闻 · 财新</span></p>
+    <p class="time">12-18 01:40</p>
+  </div>
+  <p class="zh"><a class="kw" href="https://news.google.com/rss/articles/CBMieEFVX3lxTE9pSWp2a19fUWFiQlJ6Z0lpM2hiUHlwYUFvVkV2dFFUdzVtT0JpQzFDWTVQZWN6b0hZVUo0ZXBiWEM5di0zRUc0NFZQWmxWazBaN0dpZDNCNjZ6MGVhUGJWaVZfVzlFTXZXR3JvNTdTZWd0dTFURW5VUA?oc=5">央视新闻</a>报道，中国市场监管总局依法组织对快手平台「幽灵外卖」案作出行政处罚，认定快手平台未依法履行资质审查义务，对其处以 4.17 亿元罚款。</p>
+  <p class="zh"><a class="kw" href="https://news.google.com/rss/articles/CBMiswFBVV95cUxOd0I0V0Y0R0dSMVBBa1ZnUllfMk53d0ZhdUZGWXVlTTJvQ3U5RGxnYXNxeHNFZ1MzOGlETXl3eUFoSHViQ0dXZGlvUnpieXByc2NfYlZBa1BCa2FaQUVtTmZKUUxzUkxKTWlfTzRwVTRScHA0SGUtU3NpOU8tTmxvanhOTWpXYXM5a2plWDdZa19zX0pTSmtablhVZ05xVWdnWXFZemUtS1g2Q3hBeEJYdFR4Yw?oc=5">财新</a>亦以英文报道跟进此案，折合罚款约 6300 万美元，聚焦平台对无证「幽灵外卖」商户的审核漏洞。</p>
+  <div class="receipts"><a href="https://news.google.com/rss/articles/CBMieEFVX3lxTE9pSWp2a19fUWFiQlJ6Z0lpM2hiUHlwYUFvVkV2dFFUdzVtT0JpQzFDWTVQZWN6b0hZVUo0ZXBiWEM5di0zRUc0NFZQWmxWazBaN0dpZDNCNjZ6MGVhUGJWaVZfVzlFTXZXR3JvNTdTZWd0dTFURW5VUA?oc=5">原文 · 央视新闻</a><a href="https://news.google.com/rss/articles/CBMiswFBVV95cUxOd0I0V0Y0R0dSMVBBa1ZnUllfMk53d0ZhdUZGWXVlTTJvQ3U5RGxnYXNxeHNFZ1MzOGlETXl3eUFoSHViQ0dXZGlvUnpieXByc2NfYlZBa1BCa2FaQUVtTmZKUUxzUkxKTWlfTzRwVTRScHA0SGUtU3NpOU8tTmxvanhOTWpXYXM5a2plWDdZa19zX0pTSmtablhVZ05xVWdnWXFZemUtS1g2Q3hBeEJYdFR4Yw?oc=5">对照 · 财新</a></div>
+</article>
+
+<article class="entry" id="e-13">
+  <div class="byline">
+    <p class="name">商务部称中美将落实吉隆坡经贸磋商联合安排进一步延期，美方称正就向华运送原油炼化展开早期磋商<span class="src">人民日报 · 新华社 · Reuters</span></p>
+    <p class="time">12-18 06:09</p>
+  </div>
+  <p class="zh"><a class="kw" href="https://news.google.com/rss/articles/CBMibEFVX3lxTE5heHgzc1BPc002bWY5bmE4S085RUJVdjg1eld6TWRRcUI4T3lpczYwSFd3Vmw5cWpyYXlITmJwamRjYWpoa1FSc29iM0ZEVDJ2VnZnZkFZVEVzMVRucFhRM3BXdGNsemNlZkVKag?oc=5">人民日报</a>与<a class="kw" href="https://news.google.com/rss/articles/CBMid0FVX3lxTE85akRyMEEyQTEyTl96QWRxaHhabWh4dFV1Z1REeGMzWTRSUl9heEMzQ3lhR0otWTNZWHBTYV9ZMnRKV2RrUnZlQVMwU0tSTG5wQ1lBODVTc1M2SHhpZTVVbjdhd0JIOHJxTGZiWVg1aTZHVDVUNEtV?oc=5">新华社</a>援引中国商务部消息报道，中美双方将落实吉隆坡经贸磋商联合安排并推动其进一步延期。</p>
+  <p class="zh"><a class="kw" href="https://news.google.com/rss/articles/CBMisgFBVV95cUxQZ0hCM3FCR0VCbkdvWTBDbkNqUkVJMURLM1JSTU5peGt2ZjR0MXUtZWJyZHVaQW5VTE9uLWdNNGc0S1ZZQkVRel9pSnFQYkdnSkZUSjdYS3lfSUt1d1NObnIxQVU0X3dRMDAwa2tFMHJxVFctSjl4b1UyQkxwQ1dTbjM2NzNPVnZsZnN1Y3pBR3hhcy14aDhmcWtjb3hDY2hZLVlqbm1admJUNTFlRk1WbFF3?oc=5">Reuters</a> 同日则从能源渠道披露新动向：美国能源部长表示，美方正就向中国运送原油以进行炼化展开早期磋商。</p>
+  <div class="receipts"><a href="https://news.google.com/rss/articles/CBMibEFVX3lxTE5heHgzc1BPc002bWY5bmE4S085RUJVdjg1eld6TWRRcUI4T3lpczYwSFd3Vmw5cWpyYXlITmJwamRjYWpoa1FSc29iM0ZEVDJ2VnZnZkFZVEVzMVRucFhRM3BXdGNsemNlZkVKag?oc=5">原文 · 人民日报</a><a href="https://news.google.com/rss/articles/CBMid0FVX3lxTE85akRyMEEyQTEyTl96QWRxaHhabWh4dFV1Z1REeGMzWTRSUl9heEMzQ3lhR0otWTNZWHBTYV9ZMnRKV2RrUnZlQVMwU0tSTG5wQ1lBODVTc1M2SHhpZTVVbjdhd0JIOHJxTGZiWVg1aTZHVDVUNEtV?oc=5">对照 · 新华社</a><a href="https://news.google.com/rss/articles/CBMisgFBVV95cUxQZ0hCM3FCR0VCbkdvWTBDbkNqUkVJMURLM1JSTU5peGt2ZjR0MXUtZWJyZHVaQW5VTE9uLWdNNGc0S1ZZQkVRel9pSnFQYkdnSkZUSjdYS3lfSUt1d1NObnIxQVU0X3dRMDAwa2tFMHJxVFctSjl4b1UyQkxwQ1dTbjM2NzNPVnZsZnN1Y3pBR3hhcy14aDhmcWtjb3hDY2hZLVlqbm1admJUNTFlRk1WbFF3?oc=5">对照 · Reuters</a></div>
+</article>
+
+<p class="note">说明：美国国会中国汽车禁令、欧盟对字节跳动旗下 TikTok 开出罚单以及中美经贸与原油炼化动向均直接关涉中国企业或中美双边关系，归入本章。</p>
+<div class="sec-head" id="s-14">
+  <span class="lbl"><span class="zh-lbl">关于日本的新闻</span></span>
+  <span class="rule"></span><span class="count">2 条</span>
+</div>
+<div class="sec-sum"><p><span class="k">本章小结</span> 日本政府拟于今日内阁会议正式敲定「安保三文件」改定，暂不明文写入「无核三原则」例外；日本央行召开货币政策会议，市场预计今日大概率加息至 1.5%。</p><ol><li>日本政府拟于今日内阁会议正式敲定「安保三文件」改定，暂不明文写入「无核三原则」例外</li><li>日本央行召开货币政策会议，市场预计今日大概率决定加息至 1.5%</li></ol></div>
+
+<article class="entry" id="e-15">
+  <div class="byline">
+    <p class="name">日本政府拟于今日内阁会议正式敲定「安保三文件」改定，暂不明文写入「无核三原则」例外<span class="src">日经</span></p>
+    <p class="time">12-18 04:00</p>
+  </div>
+  <p class="zh"><a class="kw" href="https://www.nikkei.com/article/DGXZQOUA1759W0X11C26A2000000/">日经</a>报道，日本政府计划于 18 日下午在内阁会议上正式决定「安保三文件」改定方案，但在争议焦点的「无核三原则」问题上，此次暂不明文写入例外条款。</p>
+  <div class="receipts"><a href="https://www.nikkei.com/article/DGXZQOUA1759W0X11C26A2000000/">原文 · 日经</a></div>
+</article>
+
+<article class="entry" id="e-16">
+  <div class="byline">
+    <p class="name">日本央行召开货币政策会议，市场预计今日大概率决定加息至 1.5%<span class="src">朝日新闻</span></p>
+    <p class="time">12-18 05:00</p>
+  </div>
+  <p class="zh"><a class="kw" href="http://www.asahi.com/articles/ASVDK0SKXVDKULFA039M.html?ref=rss">朝日新闻</a>报道，日本央行正在召开货币政策决定会议，预计将于 18 日午间公布决议，大概率决定将政策利率上调至 1.5%。</p>
+  <div class="receipts"><a href="http://www.asahi.com/articles/ASVDK0SKXVDKULFA039M.html?ref=rss">原文 · 朝日新闻</a></div>
+</article>
+
+<p class="note">说明：「安保三文件」改定内阁敲定与日本央行利率决议为当日日本最核心的安保与宏观政策事件，按分栏要求保留两条。</p>
+  <footer>
+    <div>SOCIAL DIGEST · 2026-12-18 · 时间均为北京时间</div>
+    <div>来源为各媒体 RSS / 公开页面，部分经 Google News 检索回退 · 摘要为中文转述，以原文为准</div>
+  </footer>
+
+</div>
+<script>(function(){var ls=[].slice.call(document.querySelectorAll('.toc a[href^="#"]'));var ts=ls.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+function f(){var k=-1;for(var j=0;j<ts.length;j++){if(ts[j]&&ts[j].getBoundingClientRect().top<120)k=j;}ls.forEach(function(a,j){a.classList.toggle('on',j===k);});
+if(k>=0){var a=ls[k],t=a.closest('.toc');var r=a.getBoundingClientRect(),q=t.getBoundingClientRect();if(r.top<q.top||r.bottom>q.bottom)t.scrollTop+=r.top-q.top-q.height/2;}}
+addEventListener('scroll',f,{passive:true});f();})();</script>
+</body>
+</html>
